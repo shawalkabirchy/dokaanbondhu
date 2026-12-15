@@ -1,6 +1,7 @@
 /* DokaanBondhu AI's landing page (spec D249).
    Layout: a deep-green shop signboard at the top and at the download, quiet paper between; the spoken examples look
-   like the app's own green bubbles; the price is a gold price tag; GearGrid keeps its own navy.
+   like the app's own green bubbles; the price is a gold price tag; GearGrid keeps its own navy. The film sits just
+   below the top, a shade darker than the signboard, its cover a still from the film itself.
    One light look on purpose (a signboard does not turn dark), so every colour below is set explicitly. */
 
 @font-face {
@@ -315,11 +316,6 @@ p {
   align-items: center;
   gap: 14px 24px;
 }
-.link-light {
-  color: var(--on-dark);
-  font-weight: 600;
-  text-underline-offset: 5px;
-}
 .fine {
   font-size: 0.95rem;
   color: var(--on-dark-muted);
@@ -368,6 +364,194 @@ p {
   margin-top: -4px;
   border-radius: 50%;
   background: var(--signboard);
+}
+
+/* The film: the shop after closing, darker than the signboard, so the screen is the light in the room. */
+.btn-film {
+  color: var(--white);
+  border-color: rgba(234, 244, 238, 0.3);
+  padding: 9px 20px 9px 9px;
+  transition: border-color 0.2s ease;
+}
+.btn-film:hover {
+  border-color: var(--gold);
+}
+.btn-time {
+  color: var(--on-dark-muted);
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.film-disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--gold-ink);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.film-disc svg {
+  width: 55%;
+  height: 55%;
+  margin-left: 8%;
+}
+.btn-film:hover .film-disc {
+  transform: scale(1.08);
+}
+
+.film {
+  background: #071d13;
+  color: var(--on-dark);
+  padding-block: 80px 88px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.film-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 20px 64px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.film-head h2 {
+  color: var(--white);
+  font-weight: 800;
+  font-stretch: 112%;
+}
+.film-head p {
+  font-size: var(--step-1);
+  color: var(--on-dark-muted);
+  max-width: 36em;
+}
+.film:focus {
+  outline: none;
+}
+/* On a short screen the picture shrinks a little, so all of it fits below the top bar. */
+.film-frame {
+  margin: 0 auto;
+  max-width: max(320px, calc((100svh - 112px) * 16 / 9));
+}
+.film-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 40px 90px -30px rgba(0, 0, 0, 0.75),
+    0 18px 40px -20px rgba(0, 0, 0, 0.5);
+}
+.film-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.film-cover {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.3s ease;
+}
+.film-cover[hidden] {
+  display: none;
+}
+.film-cover.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.film-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* The whole picture is the play button; its label sits low on the left, off the shopkeeper's face. */
+.film-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: clamp(14px, 3vw, 32px);
+  border: 0;
+  margin: 0;
+  background: linear-gradient(to top, rgba(4, 18, 11, 0.55), rgba(4, 18, 11, 0) 46%);
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+}
+.film-play:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+.film-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 24px 8px 8px;
+  border-radius: 999px;
+  background: rgba(7, 29, 19, 0.86);
+  box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.5);
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 106%;
+  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.35rem);
+  line-height: 1.2;
+}
+.film-pill .film-disc {
+  width: clamp(40px, 2rem + 2vw, 60px);
+  height: clamp(40px, 2rem + 2vw, 60px);
+}
+.film-time {
+  color: var(--on-dark-muted);
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+.film-cover:has(.film-play:hover) img {
+  transform: scale(1.025);
+}
+.film-play:hover .film-disc {
+  transform: scale(1.08);
+}
+/* When the film ends: watch again, or get the app. */
+.film-end {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(5, 22, 14, 0.7);
+}
+.film-screen.is-ended .film-end {
+  display: grid;
+}
+.film-screen.is-ended .film-play {
+  display: none;
+}
+.btn-replay {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(234, 244, 238, 0.45);
+}
+.btn-replay:hover {
+  border-color: var(--white);
+}
+.film-frame figcaption {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: var(--on-dark-muted);
 }
 
 /* Section frames */
@@ -952,6 +1136,7 @@ p {
     margin-left: auto;
   }
   .hero-grid,
+  .film-head,
   .plugin-grid,
   .gg-grid,
   .dl-grid,
@@ -1011,6 +1196,30 @@ p {
   .download {
     padding-block: 64px;
   }
+  .film {
+    padding-block: 56px 64px;
+  }
+  .film-head {
+    margin-bottom: 28px;
+  }
+  .film-screen {
+    border-radius: 14px;
+  }
+  .film-pill {
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+  }
+  .film-end {
+    gap: 8px;
+  }
+  .film-end .btn {
+    font-size: 0.95rem;
+    padding: 8px 14px;
+  }
+  .film-end .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
   .hero-grid {
     padding-top: 44px;
   }
@@ -1027,6 +1236,12 @@ p {
     margin-left: 0;
   }
 }
+@media (max-width: 520px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
 @media (max-width: 420px) {
   .brand span {
     font-size: 1rem;
@@ -1038,5 +1253,10 @@ p {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .film-cover,
+  .film-cover img,
+  .film-disc {
+    transition: none;
   }
 }

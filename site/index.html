@@ -15,8 +15,8 @@
       property="og:description"
       content="Talk to your shop: a voice and chat assistant for car spare parts shops, in Bangla and Banglish."
     />
-    <meta property="og:image" content="https://dokaanbondhu.vercel.app/img/icon-512.png" />
-    <meta property="og:url" content="https://dokaanbondhu.vercel.app" />
+    <meta property="og:image" content="https://www.dokaanbondhu.com/img/icon-512.png" />
+    <meta property="og:url" content="https://www.dokaanbondhu.com" />
     <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
     <!-- The landing page (spec D249): plain HTML, CSS and a little JavaScript, served by Vercel from this folder; a push to main updates it. -->
@@ -44,6 +44,7 @@
           <span>DokaanBondhu AI</span>
         </a>
         <nav class="menu" aria-label="Page sections">
+          <a href="#film"><span data-l="en">Film</span><span data-l="bn">ভিডিও</span></a>
           <a href="#features"><span data-l="en">Features</span><span data-l="bn">যা পারে</span></a>
           <a href="#how"><span data-l="en">How it works</span><span data-l="bn">যেভাবে কাজ করে</span></a>
           <a href="#geargrid">GearGrid</a>
@@ -95,9 +96,13 @@
                 </svg>
                 <span data-l="en">Download for Android</span><span data-l="bn">Android-এর জন্য ডাউনলোড</span>
               </a>
-              <a class="link-light" href="#features"
-                ><span data-l="en">See what it can do</span><span data-l="bn">কী কী পারে দেখুন</span></a
-              >
+              <a class="btn btn-film" href="#film" data-play-film>
+                <span class="film-disc" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg
+                ></span>
+                <span data-l="en">Watch the film</span><span data-l="bn">ভিডিওটি দেখুন</span>
+                <span class="btn-time"><span data-l="en">3:51</span><span data-l="bn">৩:৫১</span></span>
+              </a>
             </div>
             <p class="fine" data-l="en">Version 0.1.0, about 63 MB, Android 7 or newer. Needs internet.</p>
             <p class="fine" data-l="bn" lang="bn">
@@ -122,6 +127,104 @@
             <span class="rack-tag" aria-hidden="true"
               ><span data-l="en">Rack C-2</span><span data-l="bn">তাক C-2</span></span
             >
+          </figure>
+        </div>
+      </section>
+
+      <section class="film" id="film" aria-labelledby="film-title" tabindex="-1">
+        <div class="wrap">
+          <div class="film-head">
+            <h2 id="film-title">
+              <span data-l="en">There's only one head.</span><span data-l="bn">মাথা তো একটাই</span>
+            </h2>
+            <p data-l="en">
+              For twenty-two years, Jalal ran his parts shop in Dholaikhal from memory: every part, every
+              rack, every due. Then his father went into hospital, and the shop called him 14 times in one
+              day.
+            </p>
+            <p data-l="bn" lang="bn">
+              বাইশ বছর ধরে ধোলাইখালে জালালের পার্টসের দোকান চলেছে তাঁর মাথায়: কোন পার্ট কোথায়, কোন তাকে, কার
+              কত বাকি। তারপর বাবা হাসপাতালে ভর্তি হলেন, আর সেদিন দোকান থেকে ফোন এল ১৪ বার।
+            </p>
+          </div>
+          <figure class="film-frame">
+            <div class="film-screen">
+              <!-- Nothing downloads until play; phones get the lighter 720p copy. -->
+              <video
+                id="film-video"
+                controls
+                preload="none"
+                playsinline
+                poster="img/film-cover-1280.webp"
+                width="1920"
+                height="1080"
+                aria-labelledby="film-title"
+              >
+                <source src="film/matha-to-ektai-720p.mp4" type="video/mp4" media="(max-width: 760px)" />
+                <source src="film/matha-to-ektai-1080p.mp4" type="video/mp4" />
+              </video>
+              <div class="film-cover" hidden>
+                <img
+                  src="img/film-cover-1280.webp"
+                  srcset="img/film-cover-1280.webp 1280w, img/film-cover-1920.webp 1920w"
+                  sizes="(min-width: 1160px) 1120px, calc(100vw - 40px)"
+                  width="1920"
+                  height="1080"
+                  alt=""
+                  decoding="async"
+                />
+                <button type="button" class="film-play">
+                  <span class="film-pill">
+                    <span class="film-disc" aria-hidden="true"
+                      ><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg
+                    ></span>
+                    <span data-l="en">Watch the film</span><span data-l="bn">ভিডিওটি দেখুন</span>
+                    <span class="film-time"><span data-l="en">3:51</span><span data-l="bn">৩:৫১</span></span>
+                  </span>
+                </button>
+                <div class="film-end">
+                  <button type="button" class="btn btn-replay">
+                    <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span data-l="en">Watch again</span><span data-l="bn">আবার দেখুন</span>
+                  </button>
+                  <a
+                    class="btn btn-gold"
+                    href="https://github.com/shawalkabirchy/dokaanbondhu/releases/latest/download/DokaanBondhu-AI.apk"
+                    rel="noopener"
+                  >
+                    <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span data-l="en">Download for Android</span
+                    ><span data-l="bn">Android-এর জন্য ডাউনলোড</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <span data-l="en"
+                >In Bangla, with English subtitles. Characters and events are fictional; the figures come from
+                our test shop.</span
+              ><span data-l="bn" lang="bn"
+                >বাংলায়, ইংরেজি সাবটাইটেলসহ। চরিত্র ও ঘটনা কাল্পনিক; সংখ্যাগুলো আমাদের টেস্ট দোকানের।</span
+              >
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -596,16 +699,16 @@
           <div class="qr-box">
             <div
               class="qr"
-              data-qr="https://dokaanbondhu.vercel.app"
+              data-qr="https://www.dokaanbondhu.com"
               role="img"
-              aria-label="QR code for dokaanbondhu.vercel.app"
+              aria-label="QR code for dokaanbondhu.com"
             ></div>
             <p>
               <span data-l="en"
                 >On a computer? Scan this with your phone's camera to open this page there.</span
               ><span data-l="bn">কম্পিউটারে আছেন? ফোনের ক্যামেরায় স্ক্যান করুন, পাতাটা ফোনে খুলবে।</span>
             </p>
-            <p class="qr-url">dokaanbondhu.vercel.app</p>
+            <p class="qr-url">dokaanbondhu.com</p>
           </div>
         </div>
       </section>
